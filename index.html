@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allvera Flex — Nutrição & Bem-estar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #4ade80;
+    --green-dark: #16a34a;
+    --green-light: #bbf7d0;
+    --green-bg: #f0fdf4;
+    --purple: #a78bfa;
+    --purple-dark: #7c3aed;
+    --purple-light: #ede9fe;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text2: #475569;
+    --text3: #94a3b8;
+    --border: #e2e8f0;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    --shadow-hover: 0 8px 32px rgba(0,0,0,0.13);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0a0f1a;
+    --card: #111827;
+    --text: #f1f5f9;
+    --text2: #94a3b8;
+    --text3: #475569;
+    --border: #1e293b;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-hover: 0 8px 32px rgba(0,0,0,0.6);
+    --green-bg: #052e16;
+    --purple-light: #1e1b4b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 60px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--green-dark), var(--purple-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo span { font-weight: 400; }
+  .topbar-actions { display: flex; align-items: center; gap: 12px; }
+  .theme-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .theme-btn:hover { background: var(--border); }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 600; font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 24px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab.active { color: var(--green-dark); border-bottom-color: var(--green-dark); }
+  .nav-tab:hover:not(.active) { color: var(--text); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 24px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── ONBOARDING ── */
+  #onboarding-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--bg);
+  }
+  .onboarding-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.4s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step-indicator {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .step-dot {
+    height: 4px;
+    border-radius: 2px;
+    flex: 1;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .step-dot.active { background: var(--green-dark); }
+  .step-dot.done { background: var(--green); }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .step-sub {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 28px;
+  }
+  .field-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 6px;
+    display: block;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .field-group { margin-bottom: 18px; }
+  .field-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+  }
+  .field-input:focus {
+    border-color: var(--green-dark);
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .option-btn {
+    padding: 14px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .option-btn:hover { border-color: var(--green); background: var(--green-bg); }
+  .option-btn.selected { border-color: var(--green-dark); background: var(--green-bg); color: var(--green-dark); }
+  .option-btn .opt-icon { font-size: 22px; display: block; margin-bottom: 6px; }
+  .chips-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip {
+    padding: 8px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .chip:hover { border-color: var(--green); }
+  .chip.selected { border-color: var(--green-dark); background: var(--green-bg); color: var(--green-dark); }
+  .btn-row { display: flex; gap: 12px; margin-top: 28px; }
+  .btn-primary {
+    flex: 1;
+    height: 48px;
+    background: linear-gradient(135deg, var(--green-dark), #059669);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22,163,74,0.3); }
+  .btn-secondary {
+    height: 48px;
+    padding: 0 20px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text2);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--text2); color: var(--text); }
+  .free-meal-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .free-meal-btn {
+    padding: 18px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    color: var(--text);
+    font-family: var(--font-body);
+  }
+  .free-meal-btn .fm-num { font-size: 28px; font-weight: 700; color: var(--green-dark); display: block; }
+  .free-meal-btn .fm-label { font-size: 12px; color: var(--text2); margin-top: 4px; display: block; }
+  .free-meal-btn:hover, .free-meal-btn.selected { border-color: var(--green-dark); background: var(--green-bg); }
+  .info-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-light);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--green-dark);
+    line-height: 1.6;
+  }
+  [data-theme="dark"] .info-box { border-color: var(--green-dark); color: var(--green); }
+
+  /* ── DASHBOARD ── */
+  .hello-hero {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #059669 50%, #7c3aed 100%);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    color: white;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hello-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .hello-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: 60px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .hero-greeting { font-size: 13px; opacity: 0.85; margin-bottom: 6px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero-name { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+  .hero-stats { display: flex; gap: 20px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat-val { font-size: 22px; font-weight: 700; display: block; }
+  .hero-stat-label { font-size: 11px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .stat-card-icon { font-size: 24px; margin-bottom: 10px; }
+  .stat-card-val { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .stat-card-label { font-size: 12px; color: var(--text2); }
+  .stat-card-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 10px; }
+  .stat-card-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--green), var(--purple)); transition: width 0.8s ease; }
+  .section-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+  .curiosity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .curiosity-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: all 0.25s;
+  }
+  .curiosity-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .curiosity-icon { font-size: 28px; margin-bottom: 10px; }
+  .curiosity-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .curiosity-text { font-size: 13px; color: var(--text2); line-height: 1.55; }
+
+  /* ── NUTRIÇÃO ── */
+  .macros-hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .macros-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .macros-sub { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+  .macros-big { display: flex; align-items: baseline; gap: 6px; margin-bottom: 16px; }
+  .macros-kcal { font-size: 48px; font-weight: 700; color: var(--green-dark); line-height: 1; }
+  .macros-unit { font-size: 16px; color: var(--text2); }
+  .macros-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .macro-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .macro-pill-val { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+  .macro-pill-label { font-size: 12px; color: var(--text2); }
+  .macro-pill.prot .macro-pill-val { color: #3b82f6; }
+  .macro-pill.carb .macro-pill-val { color: #f59e0b; }
+  .macro-pill.fat .macro-pill-val { color: #ec4899; }
+  .tmb-card {
+    background: linear-gradient(135deg, var(--purple-light), var(--green-bg));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  [data-theme="dark"] .tmb-card { background: linear-gradient(135deg, #1e1b4b, #052e16); }
+  .tmb-card-title { font-size: 13px; font-weight: 600; color: var(--purple-dark); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  [data-theme="dark"] .tmb-card-title { color: var(--purple); }
+  .tmb-card-val { font-size: 32px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .tmb-card-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .extras-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .extra-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .extra-icon { font-size: 26px; margin-bottom: 8px; }
+  .extra-val { font-size: 18px; font-weight: 700; color: var(--text); }
+  .extra-label { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* ── PLANO ALIMENTAR ── */
+  .day-tabs { display: flex; gap: 4px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    color: var(--text2);
+  }
+  .day-tab.active { background: var(--green-dark); color: white; border-color: var(--green-dark); }
+  .meal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .meal-card:hover { box-shadow: var(--shadow-hover); }
+  .meal-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .meal-icon-bg {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    background: var(--green-bg);
+    flex-shrink: 0;
+  }
+  .meal-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .meal-time { font-size: 12px; color: var(--text3); }
+  .meal-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .meal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+  }
+  .meal-item-name { color: var(--text); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .meal-item-icon { font-size: 16px; }
+  .meal-item-gram { color: var(--text2); font-size: 13px; }
+  .meal-macros { display: flex; gap: 12px; flex-wrap: wrap; }
+  .meal-macro-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .meal-macro-badge.kcal { background: var(--green-bg); color: var(--green-dark); }
+  [data-theme="dark"] .meal-macro-badge.kcal { color: var(--green); }
+  .meal-macro-badge.prot { background: #eff6ff; color: #2563eb; }
+  [data-theme="dark"] .meal-macro-badge.prot { background: #1e3a5f; color: #93c5fd; }
+  .meal-macro-badge.carb { background: #fffbeb; color: #d97706; }
+  [data-theme="dark"] .meal-macro-badge.carb { background: #3d2600; color: #fcd34d; }
+  .meal-macro-badge.fat { background: #fdf2f8; color: #9d174d; }
+  [data-theme="dark"] .meal-macro-badge.fat { background: #3b0f2a; color: #f9a8d4; }
+  .swap-btn {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--purple-dark);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swap-btn:hover { background: var(--purple-light); border-color: var(--purple-dark); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+  .swap-option {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg);
+  }
+  .swap-option:hover { border-color: var(--green-dark); background: var(--green-bg); }
+  .swap-option.selected { border-color: var(--green-dark); background: var(--green-bg); }
+  .swap-opt-name { font-weight: 500; font-size: 14px; color: var(--text); }
+  .swap-opt-gram { font-size: 13px; color: var(--text2); }
+  .modal-btn-row { display: flex; gap: 10px; margin-top: 20px; }
+
+  /* ── TREINO ── */
+  .workout-plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .workout-day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    transition: all 0.25s;
+  }
+  .workout-day-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .workout-day-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .workout-day-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .workout-day-rest { font-size: 13px; color: var(--text3); font-style: italic; }
+  .workout-day-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .workout-day-badge.intense { background: #fff1f2; color: #be123c; }
+  [data-theme="dark"] .workout-day-badge.intense { background: #4c0519; color: #fda4af; }
+  .workout-day-badge.moderate { background: var(--green-bg); color: var(--green-dark); }
+  [data-theme="dark"] .workout-day-badge.moderate { color: var(--green); }
+  .workout-day-badge.light { background: #eff6ff; color: #2563eb; }
+  [data-theme="dark"] .workout-day-badge.light { background: #1e3a5f; color: #93c5fd; }
+  .workout-detail { font-size: 13px; color: var(--text2); margin-top: 4px; }
+  .workout-tips { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .tip-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .tip-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .tip-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .tip-text { font-size: 14px; color: var(--text2); line-height: 1.5; }
+  .tip-text strong { color: var(--text); }
+
+  /* ── LISTA DE COMPRAS ── */
+  .shopping-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .shopping-cat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .shopping-cat-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .shopping-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text2); cursor: pointer; }
+  .shopping-item:last-child { border-bottom: none; }
+  .shopping-check { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .shopping-item.checked .shopping-check { background: var(--green-dark); border-color: var(--green-dark); color: white; font-size: 11px; }
+  .shopping-item.checked span { text-decoration: line-through; opacity: 0.5; }
+  .export-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--green-dark), #059669);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 24px;
+  }
+  .export-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(22,163,74,0.3); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .onboarding-card { padding: 24px 20px; }
+    .section { padding: 16px; }
+    .field-row { grid-template-columns: 1fr; }
+    .hero-name { font-size: 22px; }
+    .macros-kcal { font-size: 38px; }
+    .macros-row { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* LOADING */
+  .loading-screen {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 300;
+    transition: opacity 0.5s;
+  }
+  .loading-logo { font-family: var(--font-display); font-size: 32px; font-weight: 700; background: linear-gradient(135deg, var(--green-dark), var(--purple-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 20px; }
+  .loading-bar { width: 200px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .loading-fill { height: 100%; background: linear-gradient(90deg, var(--green-dark), var(--purple-dark)); border-radius: 2px; animation: load 1.5s ease forwards; }
+  @keyframes load { from { width: 0; } to { width: 100%; } }
+  .loading-text { font-size: 13px; color: var(--text2); margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loading">
+  <div class="loading-logo">Allvera Flex</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+  <div class="loading-text">Preparando sua experiência...</div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding-screen">
+  <div class="onboarding-card" id="onboarding-card">
+    <div class="step-indicator" id="step-dots"></div>
+    <div id="step-content"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-screen" style="display:none;">
+  <div class="topbar">
+    <div class="logo">Allvera <span>Flex</span></div>
+    <div class="topbar-actions">
+      <button class="theme-btn" onclick="toggleTheme()" title="Tema">🌙</button>
+      <div class="avatar" id="user-avatar">AF</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showSection('dashboard', this)">🏠 Início</div>
+    <div class="nav-tab" onclick="showSection('nutricao', this)">📊 Nutrição</div>
+    <div class="nav-tab" onclick="showSection('plano', this)">🥗 Plano</div>
+    <div class="nav-tab" onclick="showSection('treino', this)">💪 Treino</div>
+    <div class="nav-tab" onclick="showSection('compras', this)">🛒 Compras</div>
+  </div>
+
+  <div class="section active" id="section-dashboard"></div>
+  <div class="section" id="section-nutricao"></div>
+  <div class="section" id="section-plano"></div>
+  <div class="section" id="section-treino"></div>
+  <div class="section" id="section-compras"></div>
+</div>
+
+<!-- MODAL TROCA -->
+<div class="modal-overlay" id="swap-modal" style="display:none;" onclick="closeSwapModal(event)">
+  <div class="modal">
+    <div class="modal-title">🔄 Trocar Proteína</div>
+    <div class="modal-sub" id="swap-modal-sub">Escolha uma alternativa equivalente:</div>
+    <div id="swap-options-list"></div>
+    <div class="modal-btn-row">
+      <button class="btn-secondary" style="flex:1" onclick="closeSwapModal()">Cancelar</button>
+      <button class="btn-primary" onclick="confirmSwap()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let userData = {};
+let currentStep = 0;
+let selectedSwapIndex = null;
+let currentSwapMeal = null;
+let currentSwapProtein = null;
+const TOTAL_STEPS = 6;
+
+// ── THEME ──
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelector('.theme-btn').textContent = isDark ? '🌙' : '☀️';
+}
+
+// Prefer dark by default
+document.documentElement.setAttribute('data-theme', 'dark');
+document.querySelector('.theme-btn').textContent = '☀️';
+
+// ── STEPS DATA ──
+const steps = [
+  { title: 'Olá! Vamos começar 👋', sub: 'Preencha seus dados para montarmos seu plano personalizado.' },
+  { title: 'Seus objetivos', sub: 'Como podemos te ajudar?' },
+  { title: 'Preferências alimentares', sub: 'Qual tipo de alimentação você segue?' },
+  { title: 'Restrições & alergias', sub: 'Selecione tudo que se aplica a você.' },
+  { title: 'Alimentos favoritos', sub: 'Quais alimentos você gosta mais?' },
+  { title: 'Refeições livres', sub: 'Equilíbrio é fundamental para o sucesso a longo prazo.' },
+];
+
+// ── RENDER STEP ──
+function renderStep() {
+  const dots = document.getElementById('step-dots');
+  dots.innerHTML = steps.map((_, i) => `<div class="step-dot ${i < currentStep ? 'done' : i === currentStep ? 'active' : ''}"></div>`).join('');
+
+  const content = document.getElementById('step-content');
+  const s = steps[currentStep];
+  let html = `<div class="step-title">${s.title}</div><div class="step-sub">${s.sub}</div>`;
+
+  if (currentStep === 0) {
+    html += `
+      <div class="field-group"><label class="field-label">Nome completo</label>
+        <input class="field-input" id="f-nome" placeholder="Ex: Ana Beatriz Silva" value="${userData.nome||''}" onkeydown="enterNext(event)"></div>
+      <div class="field-row">
+        <div class="field-group"><label class="field-label">Idade</label>
+          <input class="field-input" id="f-idade" type="number" placeholder="25" value="${userData.idade||''}" onkeydown="enterNext(event)"></div>
+        <div class="field-group"><label class="field-label">Sexo</label>
+          <select class="field-input" id="f-sexo">
+            <option value="">Selecione</option>
+            <option ${userData.sexo==='M'?'selected':''} value="M">Masculino</option>
+            <option ${userData.sexo==='F'?'selected':''} value="F">Feminino</option>
+          </select></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label class="field-label">Altura (cm)</label>
+          <input class="field-input" id="f-altura" type="number" placeholder="170" value="${userData.altura||''}" onkeydown="enterNext(event)"></div>
+        <div class="field-group"><label class="field-label">Peso (kg)</label>
+          <input class="field-input" id="f-peso" type="number" placeholder="70" value="${userData.peso||''}" onkeydown="enterNext(event)"></div>
+      </div>`;
+  } else if (currentStep === 1) {
+    const goals = [
+      { id:'emagrecer', icon:'🔥', label:'Emagrecer' },
+      { id:'manter', icon:'⚖️', label:'Manter Peso' },
+      { id:'massa', icon:'💪', label:'Ganhar Massa' },
+    ];
+    const acts = [
+      { id:'baixo', icon:'🚶', label:'Baixo' },
+      { id:'moderado', icon:'🏃', label:'Moderado' },
+      { id:'alto', icon:'⚡', label:'Alto' },
+    ];
+    html += `<div style="margin-bottom:8px;font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;">Objetivo</div>`;
+    html += `<div class="option-grid" id="goal-grid">` + goals.map(g =>
+      `<button class="option-btn ${userData.objetivo===g.id?'selected':''}" onclick="selectOpt('objetivo','${g.id}','goal-grid')">
+        <span class="opt-icon">${g.icon}</span>${g.label}</button>`).join('') + `</div>`;
+    html += `<div style="margin-bottom:8px;font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;">Nível de atividade</div>`;
+    html += `<div class="option-grid" id="act-grid">` + acts.map(a =>
+      `<button class="option-btn ${userData.atividade===a.id?'selected':''}" onclick="selectOpt('atividade','${a.id}','act-grid')">
+        <span class="opt-icon">${a.icon}</span>${a.label}</button>`).join('') + `</div>`;
+  } else if (currentStep === 2) {
+    const types = [
+      { id:'tradicional', icon:'🍗', label:'Tradicional', desc:'Carnes, frango, peixe, ovos e laticínios' },
+      { id:'vegetariano', icon:'🥚', label:'Vegetariano', desc:'Ovos, laticínios, grãos e leguminosas' },
+      { id:'vegano', icon:'🌱', label:'Vegano', desc:'100% vegetais, grãos e leguminosas' },
+    ];
+    html += `<div class="option-grid" id="diet-grid" style="grid-template-columns:1fr;">` + types.map(t =>
+      `<button class="option-btn ${userData.dieta===t.id?'selected':''}" onclick="selectOpt('dieta','${t.id}','diet-grid')" style="text-align:left;display:flex;align-items:center;gap:14px;padding:16px 14px;">
+        <span style="font-size:28px;">${t.icon}</span>
+        <div><div style="font-weight:600;margin-bottom:2px;">${t.label}</div><div style="font-size:12px;color:var(--text2);font-weight:400;">${t.desc}</div></div>
+      </button>`).join('') + `</div>`;
+  } else if (currentStep === 3) {
+    const restrictions = ['Lactose','Glúten','Frutos do mar','Nozes','Ovo','Soja','Nenhuma'];
+    if (!userData.restricoes) userData.restricoes = [];
+    html += `<div class="chips-grid" id="rest-chips">` + restrictions.map(r =>
+      `<div class="chip ${userData.restricoes.includes(r)?'selected':''}" onclick="toggleChip('restricoes','${r}','rest-chips')">${r}</div>`).join('') + `</div>`;
+  } else if (currentStep === 4) {
+    const foods = ['Frango','Carne','Peixe','Ovos','Iogurte','Queijo','Arroz','Feijão','Batata doce','Macarrão','Aveia','Banana','Morango','Castanhas','Quinoa','Lentilha','Grão-de-bico','Brócolis','Espinafre','Cenoura','Tomate','Abacate','Maçã','Laranja','Manteiga de amêndoa'];
+    if (!userData.preferidos) userData.preferidos = [];
+    html += `<div class="chips-grid" id="food-chips">` + foods.map(f =>
+      `<div class="chip ${userData.preferidos.includes(f)?'selected':''}" onclick="toggleChip('preferidos','${f}','food-chips')">${f}</div>`).join('') + `</div>`;
+    html += `<div class="field-group"><label class="field-label">Outros alimentos</label>
+      <input class="field-input" id="f-outros" placeholder="Ex: Cuscuz, tapioca..." value="${userData.outros||''}"></div>`;
+  } else if (currentStep === 5) {
+    html += `<div class="info-box">
+      <strong>💡 O que é uma refeição livre?</strong><br><br>
+      Uma refeição livre é um momento planejado onde você pode comer o que quiser — sem culpa e com consciência.
+      Esse conceito, usado por nutricionistas, ajuda a manter a aderência ao plano alimentar a longo prazo,
+      reduzindo a ansiedade e aumentando a satisfação. O segredo está no equilíbrio: 1 a 2 refeições livres
+      por semana, dentro de um contexto saudável, não prejudicam os resultados.
+    </div>
+    <div class="free-meal-options">
+      ${[0,1,2].map(n => `<button class="free-meal-btn ${userData.refeicaoLivre===n?'selected':''}" onclick="selectFreeMeal(${n})">
+        <span class="fm-num">${n}</span>
+        <span class="fm-label">${n===0?'Nenhuma':n===1?'1 por semana':'2 por semana'}</span>
+      </button>`).join('')}
+    </div>`;
+  }
+
+  const isFirst = currentStep === 0;
+  html += `<div class="btn-row">
+    ${!isFirst ? `<button class="btn-secondary" onclick="prevStep()">← Voltar</button>` : ''}
+    <button class="btn-primary" onclick="nextStep()">${currentStep === TOTAL_STEPS-1 ? '🚀 Gerar meu plano!' : 'Continuar →'}</button>
+  </div>`;
+
+  content.innerHTML = html;
+  if (currentStep === 0) setTimeout(() => document.getElementById('f-nome')?.focus(), 50);
+}
+
+function enterNext(e) { if (e.key === 'Enter') nextStep(); }
+
+function selectOpt(key, val, gridId) {
+  userData[key] = val;
+  document.querySelectorAll(`#${gridId} .option-btn`).forEach(b => b.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+
+function toggleChip(key, val, gridId) {
+  if (!userData[key]) userData[key] = [];
+  const idx = userData[key].indexOf(val);
+  if (val === 'Nenhuma') { userData[key] = ['Nenhuma']; }
+  else {
+    const ni = userData[key].indexOf('Nenhuma');
+    if (ni > -1) userData[key].splice(ni, 1);
+    if (idx > -1) userData[key].splice(idx, 1);
+    else userData[key].push(val);
+  }
+  document.querySelectorAll(`#${gridId} .chip`).forEach(c => {
+    c.classList.toggle('selected', userData[key].includes(c.textContent.trim()));
+  });
+}
+
+function selectFreeMeal(n) {
+  userData.refeicaoLivre = n;
+  document.querySelectorAll('.free-meal-btn').forEach((b, i) => b.classList.toggle('selected', i === n));
+}
+
+function prevStep() {
+  if (currentStep > 0) { currentStep--; renderStep(); }
+}
+
+function nextStep() {
+  if (currentStep === 0) {
+    userData.nome = document.getElementById('f-nome')?.value || 'Usuário';
+    userData.idade = parseInt(document.getElementById('f-idade')?.value) || 25;
+    userData.sexo = document.getElementById('f-sexo')?.value || 'M';
+    userData.altura = parseInt(document.getElementById('f-altura')?.value) || 170;
+    userData.peso = parseInt(document.getElementById('f-peso')?.value) || 70;
+    if (!userData.nome.trim()) { alert('Por favor, insira seu nome.'); return; }
+  }
+  if (currentStep === 4) {
+    userData.outros = document.getElementById('f-outros')?.value || '';
+  }
+  if (currentStep < TOTAL_STEPS - 1) {
+    currentStep++;
+    document.getElementById('onboarding-card').style.animation = 'none';
+    setTimeout(() => { document.getElementById('onboarding-card').style.animation = 'fadeUp 0.4s ease'; renderStep(); }, 10);
+  } else {
+    launchApp();
+  }
+}
+
+// ── CALCS ──
+function calcTMB() {
+  const { peso, altura, idade, sexo } = userData;
+  if (sexo === 'F') return 10 * peso + 6.25 * altura - 5 * idade - 161;
+  return 10 * peso + 6.25 * altura - 5 * idade + 5;
+}
+
+function calcGasto() {
+  const tmb = calcTMB();
+  const factors = { baixo: 1.375, moderado: 1.55, alto: 1.725 };
+  return Math.round(tmb * (factors[userData.atividade] || 1.55));
+}
+
+function calcMeta() {
+  const gasto = calcGasto();
+  if (userData.objetivo === 'emagrecer') return gasto - 400;
+  if (userData.objetivo === 'massa') return gasto + 300;
+  return gasto;
+}
+
+function calcMacros() {
+  const kcal = calcMeta();
+  const peso = userData.peso;
+  let prot, carb, fat;
+  if (userData.objetivo === 'massa') { prot = Math.round(peso * 2.2); }
+  else if (userData.objetivo === 'emagrecer') { prot = Math.round(peso * 1.8); }
+  else { prot = Math.round(peso * 1.6); }
+  fat = Math.round((kcal * 0.25) / 9);
+  carb = Math.round((kcal - prot * 4 - fat * 9) / 4);
+  return { kcal, prot, carb, fat };
+}
+
+// ── MEAL PLAN ──
+function getMeals(day) {
+  const d = userData.dieta || 'tradicional';
+  const proteins = {
+    tradicional: [
+      { name: 'Frango grelhado', gram: 150, icon: '🍗', prot: 38, swaps: [
+        { name: 'Peixe (tilápia)', gram: 170, prot: 38 },
+        { name: 'Carne bovina magra', gram: 130, prot: 38 },
+        { name: 'Ovos inteiros', gram: 280, prot: 38 },
+      ]},
+      { name: 'Carne bovina magra', gram: 130, icon: '🥩', prot: 38, swaps: [
+        { name: 'Frango grelhado', gram: 150, prot: 38 },
+        { name: 'Peixe (salmão)', gram: 160, prot: 38 },
+        { name: 'Ovos inteiros', gram: 280, prot: 38 },
+      ]},
+      { name: 'Peixe (tilápia)', gram: 170, icon: '🐟', prot: 38, swaps: [
+        { name: 'Frango grelhado', gram: 150, prot: 38 },
+        { name: 'Salmão', gram: 140, prot: 38 },
+        { name: 'Atum em lata', gram: 160, prot: 38 },
+      ]},
+    ],
+    vegetariano: [
+      { name: 'Ovos mexidos', gram: 180, icon: '🍳', prot: 22, swaps: [
+        { name: 'Iogurte grego', gram: 200, prot: 22 },
+        { name: 'Queijo cottage', gram: 220, prot: 22 },
+      ]},
+      { name: 'Lentilha cozida', gram: 200, icon: '🫘', prot: 18, swaps: [
+        { name: 'Grão-de-bico', gram: 180, prot: 18 },
+        { name: 'Feijão carioca', gram: 200, prot: 18 },
+      ]},
+    ],
+    vegano: [
+      { name: 'Tofu grelhado', gram: 200, icon: '🌱', prot: 24, swaps: [
+        { name: 'Grão-de-bico', gram: 200, prot: 24 },
+        { name: 'Lentilha vermelha', gram: 220, prot: 24 },
+      ]},
+      { name: 'Grão-de-bico assado', gram: 180, icon: '🫘', prot: 18, swaps: [
+        { name: 'Feijão preto', gram: 200, prot: 18 },
+        { name: 'Quinoa', gram: 160, prot: 18 },
+      ]},
+    ],
+  };
+  const dayProteins = proteins[d];
+  const pIdx = day % dayProteins.length;
+  const prot = dayProteins[pIdx];
+
+  const carbs = ['Arroz integral','Batata doce','Quinoa cozida','Macarrão integral','Mandioca cozida','Aveia cozida'];
+  const vegs = ['Brócolis no vapor','Cenoura crua','Abobrinha refogada','Espinafre salteado','Tomate cereja','Pepino'];
+  const fruits = ['Banana','Maçã','Laranja','Morango','Mamão','Uvas'];
+  const carb = carbs[day % carbs.length];
+  const veg = vegs[day % vegs.length];
+  const fruit = fruits[day % fruits.length];
+
+  const kcalTarget = calcMeta();
+  const mealKcals = [Math.round(kcalTarget*0.25), Math.round(kcalTarget*0.35), Math.round(kcalTarget*0.15), Math.round(kcalTarget*0.2), Math.round(kcalTarget*0.05)];
+
+  return [
+    {
+      title: 'Café da Manhã',
+      time: '7h00',
+      icon: '🌅',
+      items: [
+        { name: 'Aveia em flocos', gram: '60g', icon: '🌾' },
+        { name: `${fruit}`, gram: '1 unidade média', icon: '🍌' },
+        { name: d==='vegano'?'Leite vegetal':'Leite semi-desnatado', gram: '200ml', icon: '🥛' },
+        { name: 'Castanha-do-pará', gram: '20g', icon: '🌰' },
+      ],
+      kcal: mealKcals[0], prot: 18, carb: Math.round(mealKcals[0]*0.55/4), fat: Math.round(mealKcals[0]*0.2/9),
+      hasSwap: false,
+    },
+    {
+      title: 'Almoço',
+      time: '12h00',
+      icon: '☀️',
+      items: [
+        { name: carb, gram: '120g cozido', icon: '🍚' },
+        { name: prot.name, gram: `${prot.gram}g`, icon: prot.icon, isProtein: true, swaps: prot.swaps },
+        { name: veg, gram: '100g', icon: '🥦' },
+        { name: 'Azeite de oliva', gram: '1 fio (10ml)', icon: '🫒' },
+        { name: d!=='vegano'?'Feijão carioca':'Feijão preto', gram: '80g cozido', icon: '🫘' },
+      ],
+      kcal: mealKcals[1], prot: 38, carb: Math.round(mealKcals[1]*0.5/4), fat: Math.round(mealKcals[1]*0.2/9),
+      hasSwap: true, swapProtein: prot,
+    },
+    {
+      title: 'Lanche da Tarde',
+      time: '15h30',
+      icon: '🌤️',
+      items: [
+        { name: d==='vegano'?'Iogurte de coco':'Iogurte grego natural', gram: '150g', icon: '🥛' },
+        { name: 'Granola artesanal', gram: '30g', icon: '🌾' },
+        { name: 'Mel', gram: '1 col. chá', icon: '🍯' },
+      ],
+      kcal: mealKcals[2], prot: 12, carb: Math.round(mealKcals[2]*0.6/4), fat: Math.round(mealKcals[2]*0.15/9),
+      hasSwap: false,
+    },
+    {
+      title: 'Jantar',
+      time: '19h30',
+      icon: '🌙',
+      items: [
+        { name: dayProteins[(pIdx+1)%dayProteins.length].name, gram: `${dayProteins[(pIdx+1)%dayProteins.length].gram}g`, icon: dayProteins[(pIdx+1)%dayProteins.length].icon, isProtein: true, swaps: dayProteins[(pIdx+1)%dayProteins.length].swaps },
+        { name: carbs[(day+3)%carbs.length], gram: '80g cozido', icon: '🍠' },
+        { name: vegs[(day+2)%vegs.length], gram: '120g', icon: '🥗' },
+        { name: 'Azeite + limão', gram: 'a gosto', icon: '🫒' },
+      ],
+      kcal: mealKcals[3], prot: 32, carb: Math.round(mealKcals[3]*0.45/4), fat: Math.round(mealKcals[3]*0.2/9),
+      hasSwap: true, swapProtein: dayProteins[(pIdx+1)%dayProteins.length],
+    },
+    {
+      title: 'Ceia',
+      time: '22h00',
+      icon: '⭐',
+      items: [
+        { name: d==='vegano'?'Pasta de amendoim':'Queijo cottage', gram: d==='vegano'?'30g':'100g', icon: d==='vegano'?'🥜':'🧀' },
+        { name: 'Torrada integral', gram: '2 torradas', icon: '🍞' },
+      ],
+      kcal: mealKcals[4], prot: 10, carb: Math.round(mealKcals[4]*0.4/4), fat: Math.round(mealKcals[4]*0.2/9),
+      hasSwap: false,
+    },
+  ];
+}
+
+function getWorkout() {
+  const { objetivo, atividade } = userData;
+  const days = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  let plan;
+  if (objetivo === 'massa') {
+    plan = [
+      { title: 'Peito + Tríceps', badge: 'intense', badgeLabel: 'Alta intensidade', detail: '60 min • Academia', rest: false },
+      { title: 'Costas + Bíceps', badge: 'intense', badgeLabel: 'Alta intensidade', detail: '60 min • Academia', rest: false },
+      { title: 'Cardio leve + Core', badge: 'moderate', badgeLabel: 'Moderado', detail: '40 min • Funcional', rest: false },
+      { title: 'Ombro + Trapézio', badge: 'intense', badgeLabel: 'Alta intensidade', detail: '60 min • Academia', rest: false },
+      { title: 'Perna completa', badge: 'intense', badgeLabel: 'Alta intensidade', detail: '70 min • Academia', rest: false },
+      { title: 'Mobilidade + Yoga', badge: 'light', badgeLabel: 'Leve', detail: '30 min • Em casa', rest: false },
+      { title: 'Descanso ativo', badge: null, detail: '', rest: true },
+    ];
+  } else if (objetivo === 'emagrecer') {
+    plan = [
+      { title: 'Corrida intervalada', badge: 'intense', badgeLabel: 'Alta intensidade', detail: '45 min • Rua/Esteira', rest: false },
+      { title: 'Musculação full-body', badge: 'moderate', badgeLabel: 'Moderado', detail: '50 min • Academia', rest: false },
+      { title: 'Ciclismo ou natação', badge: 'moderate', badgeLabel: 'Moderado', detail: '45 min • Cardio', rest: false },
+      { title: 'Funcional HIIT', badge: 'intense', badgeLabel: 'Alta intensidade', detail: '40 min • Em casa', rest: false },
+      { title: 'Caminhada + Peso', badge: 'moderate', badgeLabel: 'Moderado', detail: '50 min • Misto', rest: false },
+      { title: 'Yoga + Alongamento', badge: 'light', badgeLabel: 'Leve', detail: '30 min • Recuperação', rest: false },
+      { title: 'Descanso completo', badge: null, detail: '', rest: true },
+    ];
+  } else {
+    plan = [
+      { title: 'Musculação A', badge: 'moderate', badgeLabel: 'Moderado', detail: '50 min • Academia', rest: false },
+      { title: 'Cardio suave', badge: 'light', badgeLabel: 'Leve', detail: '35 min • Caminhada', rest: false },
+      { title: 'Musculação B', badge: 'moderate', badgeLabel: 'Moderado', detail: '50 min • Academia', rest: false },
+      { title: 'Funcional', badge: 'moderate', badgeLabel: 'Moderado', detail: '40 min • Funcional', rest: false },
+      { title: 'Musculação C', badge: 'moderate', badgeLabel: 'Moderado', detail: '50 min • Academia', rest: false },
+      { title: 'Esporte livre', badge: 'light', badgeLabel: 'Leve', detail: '60 min • Lazer', rest: false },
+      { title: 'Descanso total', badge: null, detail: '', rest: true },
+    ];
+  }
+  return plan.map((p, i) => ({ ...p, day: days[i] }));
+}
+
+// ── LAUNCH APP ──
+function launchApp() {
+  if (!userData.objetivo) userData.objetivo = 'manter';
+  if (!userData.atividade) userData.atividade = 'moderado';
+  if (!userData.dieta) userData.dieta = 'tradicional';
+  if (userData.refeicaoLivre === undefined) userData.refeicaoLivre = 1;
+
+  localStorage.setItem('allvera_user', JSON.stringify(userData));
+
+  document.getElementById('onboarding-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display = 'block';
+
+  const initials = userData.nome.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+  document.getElementById('user-avatar').textContent = initials;
+
+  renderDashboard();
+  renderNutricao();
+  renderPlano(0);
+  renderTreino();
+  renderCompras();
+}
+
+// ── DASHBOARD ──
+function renderDashboard() {
+  const { nome, peso, altura, idade } = userData;
+  const macros = calcMacros();
+  const imc = (peso / ((altura/100)**2)).toFixed(1);
+  const agua = (peso * 0.035).toFixed(1);
+
+  document.getElementById('section-dashboard').innerHTML = `
+    <div class="hello-hero">
+      <div class="hero-greeting">Bem-vindo ao seu plano</div>
+      <div class="hero-name">${nome} 🌿</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-val">${macros.kcal}</span><span class="hero-stat-label">kcal/dia</span></div>
+        <div class="hero-stat"><span class="hero-stat-val">${macros.prot}g</span><span class="hero-stat-label">Proteína</span></div>
+        <div class="hero-stat"><span class="hero-stat-val">${agua}L</span><span class="hero-stat-label">Água</span></div>
+        <div class="hero-stat"><span class="hero-stat-val">${imc}</span><span class="hero-stat-label">IMC</span></div>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-card-icon">🔥</div><div class="stat-card-val">${macros.kcal}</div><div class="stat-card-label">Meta calórica</div><div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:75%"></div></div></div>
+      <div class="stat-card"><div class="stat-card-icon">💧</div><div class="stat-card-val">${agua}L</div><div class="stat-card-label">Água diária</div><div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:60%"></div></div></div>
+      <div class="stat-card"><div class="stat-card-icon">👟</div><div class="stat-card-val">8.500</div><div class="stat-card-label">Passos/dia</div><div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:50%"></div></div></div>
+      <div class="stat-card"><div class="stat-card-icon">😴</div><div class="stat-card-val">7-9h</div><div class="stat-card-label">Sono ideal</div><div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:80%"></div></div></div>
+      <div class="stat-card"><div class="stat-card-icon">🌾</div><div class="stat-card-val">25-30g</div><div class="stat-card-label">Fibra/dia</div><div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:45%"></div></div></div>
+      <div class="stat-card"><div class="stat-card-icon">⚖️</div><div class="stat-card-val">${imc}</div><div class="stat-card-label">IMC atual</div><div class="stat-card-bar"><div class="stat-card-bar-fill" style="width:65%"></div></div></div>
+    </div>
+    <div class="section-title">💡 Sabia que...</div>
+    <div class="curiosity-grid">
+      <div class="curiosity-card"><div class="curiosity-icon">💧</div><div class="curiosity-title">Hidratação</div><div class="curiosity-text">Beber água antes das refeições pode reduzir a ingestão calórica em até 13%. Comece cada refeição com um copo de água.</div></div>
+      <div class="curiosity-card"><div class="curiosity-icon">🥩</div><div class="curiosity-title">Proteína sacia</div><div class="curiosity-text">A proteína tem o maior efeito termogênico entre os macros — você gasta mais calorias para digeri-la. É aliada na perda de gordura.</div></div>
+      <div class="curiosity-card"><div class="curiosity-icon">😴</div><div class="curiosity-title">Sono e peso</div><div class="curiosity-text">Dormir menos de 6h aumenta em 55% o risco de obesidade. O sono regula os hormônios da fome — grelina e leptina.</div></div>
+      <div class="curiosity-card"><div class="curiosity-icon">🌾</div><div class="curiosity-title">Fibras protegem</div><div class="curiosity-text">A fibra alimenta as bactérias benéficas do intestino, melhora a saciedade e reduz picos de insulina. Capriche nos vegetais!</div></div>
+      <div class="curiosity-card"><div class="curiosity-icon">🎉</div><div class="curiosity-title">Refeição livre</div><div class="curiosity-text">Uma refeição livre planejada aumenta a aderência ao plano em 78%. Não é fraqueza — é estratégia inteligente!</div></div>
+      <div class="curiosity-card"><div class="curiosity-icon">⏰</div><div class="curiosity-title">Constância vence</div><div class="curiosity-text">Resultados duradouros vêm de hábitos, não de perfeição. Seguir 80% do plano por 6 meses supera 100% por 3 semanas.</div></div>
+    </div>
+  `;
+}
+
+// ── NUTRIÇÃO ──
+function renderNutricao() {
+  const macros = calcMacros();
+  const tmb = Math.round(calcTMB());
+  const gasto = calcGasto();
+  const agua = (userData.peso * 0.035).toFixed(1);
+
+  document.getElementById('section-nutricao').innerHTML = `
+    <div class="macros-hero">
+      <div class="macros-title">Sua meta calórica</div>
+      <div class="macros-sub">Calculada com base nos seus dados e objetivo</div>
+      <div class="macros-big"><span class="macros-kcal">${macros.kcal}</span><span class="macros-unit">kcal/dia</span></div>
+      <div class="macros-row">
+        <div class="macro-pill prot"><div class="macro-pill-val">${macros.prot}g</div><div class="macro-pill-label">Proteína</div></div>
+        <div class="macro-pill carb"><div class="macro-pill-val">${macros.carb}g</div><div class="macro-pill-label">Carboidrato</div></div>
+        <div class="macro-pill fat"><div class="macro-pill-val">${macros.fat}g</div><div class="macro-pill-label">Gordura</div></div>
+      </div>
+    </div>
+    <div class="tmb-card">
+      <div class="tmb-card-title">🔬 Taxa Metabólica Basal (TMB)</div>
+      <div class="tmb-card-val">${tmb} kcal</div>
+      <div class="tmb-card-desc">Sua TMB é a quantidade de calorias que seu corpo precisa apenas para existir — respirar, bombear sangue e manter as funções vitais. Em repouso absoluto, você queima ${tmb} kcal/dia. Com sua atividade atual, o gasto real é de <strong>${gasto} kcal/dia</strong>.</div>
+    </div>
+    <div class="section-title">📊 Metas adicionais</div>
+    <div class="extras-grid">
+      <div class="extra-card"><div class="extra-icon">💧</div><div class="extra-val">${agua}L</div><div class="extra-label">Água/dia</div></div>
+      <div class="extra-card"><div class="extra-icon">👟</div><div class="extra-val">8.500</div><div class="extra-label">Passos</div></div>
+      <div class="extra-card"><div class="extra-icon">🌾</div><div class="extra-val">28g</div><div class="extra-label">Fibras</div></div>
+      <div class="extra-card"><div class="extra-icon">😴</div><div class="extra-val">8h</div><div class="extra-label">Sono</div></div>
+      <div class="extra-card"><div class="extra-icon">🔥</div><div class="extra-val">${gasto}</div><div class="extra-label">Gasto total</div></div>
+      <div class="extra-card"><div class="extra-icon">📅</div><div class="extra-val">${userData.refeicaoLivre}</div><div class="extra-label">Ref. livre/sem</div></div>
+    </div>
+  `;
+}
+
+// ── PLANO ALIMENTAR ──
+let currentDay = 0;
+function renderPlano(day) {
+  currentDay = day;
+  const days = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  const dayNames = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  const meals = getMeals(day);
+
+  let html = `<div class="day-tabs">` + days.map((d,i) =>
+    `<div class="day-tab ${i===day?'active':''}" onclick="renderPlano(${i})">${d}</div>`).join('') + `</div>`;
+  html += `<div style="font-size:13px;color:var(--text2);margin-bottom:16px;">📅 ${dayNames[day]}-feira • ${meals.length} refeições planejadas</div>`;
+
+  meals.forEach((meal, mi) => {
+    html += `<div class="meal-card" id="meal-${mi}">
+      <div class="meal-header">
+        <div class="meal-icon-bg">${meal.icon}</div>
+        <div><div class="meal-title">${meal.title}</div><div class="meal-time">⏰ ${meal.time}</div></div>
+      </div>
+      <div class="meal-items">`;
+    meal.items.forEach(item => {
+      html += `<div class="meal-item">
+        <div class="meal-item-name"><span class="meal-item-icon">${item.icon}</span>${item.name}</div>
+        <div class="meal-item-gram">${item.gram}</div>
+      </div>`;
+    });
+    html += `</div>
+      <div class="meal-macros">
+        <span class="meal-macro-badge kcal">🔥 ${meal.kcal} kcal</span>
+        <span class="meal-macro-badge prot">💪 ${meal.prot}g prot</span>
+        <span class="meal-macro-badge carb">🌾 ${meal.carb}g carb</span>
+        <span class="meal-macro-badge fat">🫒 ${meal.fat}g gord</span>
+      </div>`;
+    if (meal.hasSwap) {
+      html += `<button class="swap-btn" onclick="openSwapModal(${mi}, ${day})">🔄 Trocar proteína</button>`;
+    }
+    html += `</div>`;
+  });
+
+  document.getElementById('section-plano').innerHTML = html;
+}
+
+// ── SWAP MODAL ──
+function openSwapModal(mealIndex, day) {
+  const meals = getMeals(day);
+  const meal = meals[mealIndex];
+  const protein = meal.swapProtein;
+  currentSwapMeal = mealIndex;
+  currentSwapProtein = protein;
+  selectedSwapIndex = null;
+
+  document.getElementById('swap-modal-sub').textContent = `Trocar "${protein.name}" por:`;
+  const listEl = document.getElementById('swap-options-list');
+  listEl.innerHTML = protein.swaps.map((s, i) =>
+    `<div class="swap-option" onclick="selectSwap(${i})" id="swap-opt-${i}">
+      <div><div class="swap-opt-name">${s.name}</div><div class="swap-opt-gram">${s.gram}g — equivalente em proteína (~${s.prot}g)</div></div>
+      <span style="font-size:18px;">→</span>
+    </div>`).join('');
+  document.getElementById('swap-modal').style.display = 'flex';
+}
+
+function selectSwap(i) {
+  selectedSwapIndex = i;
+  document.querySelectorAll('.swap-option').forEach((el, idx) => el.classList.toggle('selected', idx === i));
+}
+
+function confirmSwap() {
+  if (selectedSwapIndex === null) { alert('Selecione uma opção.'); return; }
+  closeSwapModal();
+}
+
+function closeSwapModal(e) {
+  if (e && e.target !== document.getElementById('swap-modal')) return;
+  document.getElementById('swap-modal').style.display = 'none';
+  selectedSwapIndex = null;
+}
+
+// ── TREINO ──
+function renderTreino() {
+  const plan = getWorkout();
+  let html = `<div class="section-title">🏋️ Seu plano de treino semanal</div>`;
+  html += `<div class="workout-plan-grid">`;
+  plan.forEach(p => {
+    if (p.rest) {
+      html += `<div class="workout-day-card">
+        <div class="workout-day-label">${p.day}</div>
+        <div class="workout-day-title">Descanso 🛋️</div>
+        <div class="workout-day-rest">Recuperação é treino.</div>
+      </div>`;
+    } else {
+      html += `<div class="workout-day-card">
+        <div class="workout-day-label">${p.day}</div>
+        <div class="workout-day-badge ${p.badge}">${p.badgeLabel}</div>
+        <div class="workout-day-title">${p.title}</div>
+        <div class="workout-detail">${p.detail}</div>
+      </div>`;
+    }
+  });
+  html += `</div>`;
+  html += `<div class="section-title">📌 Dicas & Recuperação</div>`;
+  html += `<div class="workout-tips">
+    <div class="tip-item"><div class="tip-icon">🧘</div><div class="tip-text"><strong>Alongamento pré-treino:</strong> 5-10 minutos de mobilidade articular antes de cada sessão reduzem lesões e melhoram desempenho.</div></div>
+    <div class="tip-item"><div class="tip-icon">🛌</div><div class="tip-text"><strong>Sono e recuperação:</strong> O crescimento muscular ocorre durante o sono. Priorize 7-9h de qualidade para resultados melhores.</div></div>
+    <div class="tip-item"><div class="tip-icon">📈</div><div class="tip-text"><strong>Progressão gradual:</strong> Aumente carga ou repetições em 5-10% por semana. Overload progressivo é o segredo do crescimento.</div></div>
+    <div class="tip-item"><div class="tip-icon">💧</div><div class="tip-text"><strong>Hidratação no treino:</strong> Beba 500ml antes, 200ml a cada 20min durante e 500ml após o treino. Desempenho cai 10% com apenas 2% de desidratação.</div></div>
+    <div class="tip-item"><div class="tip-icon">🍗</div><div class="tip-text"><strong>Janela pós-treino:</strong> Consuma proteína até 2h após o treino para otimizar a síntese muscular. Não é obrigatório, mas ajuda.</div></div>
+  </div>`;
+  document.getElementById('section-treino').innerHTML = html;
+}
+
+// ── COMPRAS ──
+function renderCompras() {
+  const cats = [
+    { title: '🥩 Proteínas', items: getProteinas() },
+    { title: '🌾 Carboidratos', items: ['Arroz integral 1kg', 'Aveia em flocos 500g', 'Batata doce 1kg', 'Macarrão integral 500g', 'Quinoa 300g', 'Mandioca 500g'] },
+    { title: '🥦 Vegetais', items: ['Brócolis 1 maço', 'Cenoura 500g', 'Abobrinha 2 unid.', 'Espinafre 200g', 'Tomate cereja 300g', 'Alface 1 pé'] },
+    { title: '🍌 Frutas', items: ['Banana 1 cacho', 'Maçã 6 unid.', 'Laranja 6 unid.', 'Morango 300g', 'Mamão 1 unid.'] },
+    { title: '🧴 Laticínios', items: getLaticinios() },
+    { title: '🫒 Condimentos', items: ['Azeite de oliva extra virgem', 'Limão 6 unid.', 'Alho 1 cabeça', 'Cúrcuma em pó', 'Sal rosa', 'Pimenta-do-reino'] },
+  ];
+
+  let html = `<button class="export-btn" onclick="exportPDF()">📄 Exportar PDF Premium</button>`;
+  html += `<div class="shopping-grid">`;
+  cats.forEach(cat => {
+    html += `<div class="shopping-cat-card"><div class="shopping-cat-title">${cat.title}</div>`;
+    cat.items.forEach((item, i) => {
+      html += `<div class="shopping-item" id="shop-${cat.title}-${i}" onclick="toggleShop(this)">
+        <div class="shopping-check" id="check-${cat.title}-${i}"></div>
+        <span>${item}</span>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+  document.getElementById('section-compras').innerHTML = html;
+}
+
+function getProteinas() {
+  const d = userData.dieta || 'tradicional';
+  if (d === 'vegano') return ['Tofu extra-firme 400g', 'Grão-de-bico 500g', 'Lentilha vermelha 400g', 'Feijão preto 500g', 'Quinoa 300g'];
+  if (d === 'vegetariano') return ['Ovos 12 unid.', 'Queijo cottage 400g', 'Iogurte grego 500g', 'Lentilha 400g', 'Grão-de-bico 500g'];
+  return ['Peito de frango 1kg', 'Carne bovina magra 500g', 'Filé de tilápia 600g', 'Ovos 12 unid.', 'Atum em lata 3 latas'];
+}
+
+function getLaticinios() {
+  const d = userData.dieta || 'tradicional';
+  if (d === 'vegano') return ['Leite de amêndoa 1L', 'Iogurte de coco 400g', 'Queijo vegano'];
+  return ['Leite semi-desnatado 1L', 'Iogurte grego natural 500g', 'Queijo cottage 400g'];
+}
+
+function toggleShop(el) {
+  el.classList.toggle('checked');
+  const check = el.querySelector('.shopping-check');
+  if (el.classList.contains('checked')) check.textContent = '✓';
+  else check.textContent = '';
+}
+
+function exportPDF() {
+  alert('📄 Funcionalidade de exportação PDF disponível na versão completa do Allvera Flex!\n\nO PDF incluirá:\n• Capa premium com logo\n• Resumo completo do seu perfil\n• Plano alimentar 7 dias\n• Plano de treino semanal\n• Lista de compras\n• Seus macros e TMB');
+}
+
+// ── NAV ──
+function showSection(name, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`section-${name}`).classList.add('active');
+  tab.classList.add('active');
+}
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loading = document.getElementById('loading');
+    loading.style.opacity = '0';
+    setTimeout(() => { loading.style.display = 'none'; }, 500);
+    const saved = localStorage.getItem('allvera_user');
+    if (saved) {
+      try {
+        userData = JSON.parse(saved);
+        launchApp();
+      } catch { renderStep(); }
+    } else {
+      renderStep();
+    }
+  }, 1600);
+});
+</script>
+</body>
+</html>
